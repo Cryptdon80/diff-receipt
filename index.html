@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-mechanism="vortex">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiffReceipt. Your coding agent says done. Make it show a receipt</title>
+<meta name="description" content="A change receipt for coding agents: files touched, tests run and risks flagged before merge. Prototype prep for the DeveloperWeek Kilo challenge.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='6' fill='%230b0f14'/%3E%3Cpath d='M11 11h10M11 16h7M11 21h10' stroke='%23a6e34d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="mechanism.css">
+<link rel="stylesheet" href="audit-fix.css"></head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="DiffReceipt home">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-1.7-1.2L13.6 20 12 18.8 10.4 20l-1.7-1.2L7 20z"/><path d="M10 8.5h4M10 12h4"/><path d="m10 15.5 1.4 1.4 2.6-2.8"/></svg>
+    </span>
+    <span>Diff<em>Receipt</em></span>
+  </a>
+  <span class="head-pill">Prototype prep. Sample diffs inside</span>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<nav class="menu" id="menu" aria-hidden="true">
+  <a href="#builder">Builder <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+  <a href="#receipt">Receipt <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+  <a href="#diffview">Diff <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+  <a href="#rules">Rules <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+  <a href="#proof">Proof <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <p class="eyebrow"><span class="dot"></span> Change receipts for coding agents</p>
+      <h1>Your agent says done.<br>Make it show a <mark>receipt.</mark></h1>
+      <p class="lede">Paste the diff and the test output. DiffReceipt lists every file touched, reads the test evidence, flags the risky parts with named rules, and seals it all under one hash a reviewer can reproduce.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#builder">Build a receipt
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <button class="btn ghost" id="heroRisky">Try the risky sample</button>
+      </div>
+      <div class="stat-row">
+        <div class="stat tilt-a"><strong id="statScore">-</strong><span>risk score, current receipt</span></div>
+        <div class="stat tilt-b"><strong id="statFiles">-</strong><span>files touched</span></div>
+        <div class="stat tilt-c"><strong id="statTests">-</strong><span>tests passed / failed</span></div>
+      </div>
+    </div>
+
+    <div class="terminal-stage reveal" aria-label="Sample receipt preview">
+      <div class="terminal" id="terminalCard">
+        <div class="terminal-head">
+          <span class="tdot red"></span><span class="tdot amber"></span><span class="tdot green"></span>
+          <span class="terminal-title">diffreceipt --verify</span>
+        </div>
+        <pre class="terminal-body" id="terminalBody">loading receipt...</pre>
+        <div class="scanline" aria-hidden="true"></div>
+      </div>
+      <span class="float-chip chip-a">Sealed with SHA-256</span>
+      <span class="float-chip chip-b">Secrets redacted</span>
+    </div>
+  </section>
+
+  <section class="section" id="builder">
+    <div class="section-head reveal">
+      <p class="eyebrow">Builder</p>
+      <h2>Three samples. Or paste your own agent run.</h2>
+      <p class="muted">Samples are fictional. The secret in sample three is a fake string planted so you can watch the detector fire and the receipt redact it. Nothing you paste leaves this page.</p>
+    </div>
+    <div class="sample-row reveal" role="group" aria-label="Load a sample">
+      <button class="sample-btn active" data-sample="safe">Safe change, tests attached</button>
+      <button class="sample-btn" data-sample="risky">Risky: auth plus migration</button>
+      <button class="sample-btn" data-sample="secret">Secret leak plus red tests</button>
+    </div>
+    <div class="builder-grid reveal">
+      <div class="panel">
+        <div class="two">
+          <label>Change title<input id="title" type="text"></label>
+          <label>Agent<input id="agent" type="text"></label>
+        </div>
+        <label>Unified diff (git diff output)
+          <textarea id="diffText" rows="14" spellcheck="false"></textarea></label>
+        <label>Test output (node, jest, vitest or pytest summary)
+          <textarea id="testText" rows="4" spellcheck="false" placeholder="pass 12&#10;fail 0"></textarea></label>
+        <label>Reviewer notes<input id="notes" type="text" placeholder="Optional. Goes on the receipt."></label>
+        <button class="btn primary wide" id="generateBtn">Generate receipt</button>
+        <p class="form-msg" id="builderMsg" role="status"></p>
+      </div>
+      <div class="panel receipt-panel" id="receipt">
+        <div class="receipt-top">
+          <div>
+            <p class="eyebrow">Receipt</p>
+            <h3 id="receiptTitle">-</h3>
+            <p class="muted small" id="receiptMeta">-</p>
+          </div>
+          <div class="score-box">
+            <strong id="scoreValue">-</strong><span>risk / 100</span>
+          </div>
+        </div>
+        <div class="score-bar"><span id="scoreFill"></span></div>
+        <div class="verdict" id="verdict">-</div>
+        <h4>Files touched</h4>
+        <div id="fileList"></div>
+        <h4>Test evidence</h4>
+        <p class="evidence" id="evidenceLine">-</p>
+        <h4>Risks and credits</h4>
+        <ul class="findings" id="findingList"></ul>
+        <p class="seal mono" id="sealLine">-</p>
+        <div class="cta-row">
+          <button class="btn primary" id="copyMdBtn">Copy markdown</button>
+          <button class="btn ghost" id="downloadMdBtn">Download .md</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="diffview">
+    <div class="section-head reveal">
+      <p class="eyebrow">Diff viewer</p>
+      <h2>The exact change, with secrets hidden</h2>
+      <p class="muted">Added lines in green, removed lines in red. Anything that looks like a secret is redacted before it is shown, so the receipt is safe to paste into a pull request.</p>
+    </div>
+    <pre class="diff-view reveal" id="diffView"></pre>
+  </section>
+
+  <section class="section" id="rules">
+    <div class="section-head reveal">
+      <p class="eyebrow">How the score works</p>
+      <h2>Named rules, visible points, no black box</h2>
+      <p class="muted">Every point on the score comes from a rule a reviewer can argue with. Credits subtract points. A critical finding blocks the verdict no matter what the total says.</p>
+    </div>
+    <div class="rule-grid reveal">
+      <article class="rule"><span class="points crit">+40</span><h3>Possible secret</h3><p>Key, token or password patterns in added lines. Value redacted, rotation advised.</p></article>
+      <article class="rule"><span class="points crit">+35</span><h3>Failing tests</h3><p>Attached evidence shows failures. Do not merge on red.</p></article>
+      <article class="rule"><span class="points crit">+30</span><h3>Destructive SQL</h3><p>Drop, truncate or delete statements need scope, backup and rollback.</p></article>
+      <article class="rule"><span class="points high">+18</span><h3>Security surface</h3><p>Auth, session, token or permission paths get an owner review.</p></article>
+      <article class="rule"><span class="points high">+16</span><h3>Migration or no tests</h3><p>Data shape changes, and source changes with no test change.</p></article>
+      <article class="rule"><span class="points high">+15</span><h3>No evidence, deleted tests</h3><p>An agent claim is not evidence. Deleted tests need a reason.</p></article>
+      <article class="rule"><span class="points med">+8</span><h3>Config and dependencies</h3><p>Changes that alter every environment or the supply chain.</p></article>
+      <article class="rule"><span class="points good">-10</span><h3>Passing evidence</h3><p>Tests attached, all green. Tests moving with source earn -6 more.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="proof">
+    <div class="section-head reveal">
+      <p class="eyebrow">Proof of functionality</p>
+      <h2>What is real, what is sample, what is not built yet</h2>
+    </div>
+    <div class="proof-grid reveal">
+      <article class="proof-card real">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Implemented and tested</h3>
+        <ul>
+          <li>Unified diff parser: added, deleted, renamed and binary files</li>
+          <li>Risk engine with named rules, points and a blocking verdict</li>
+          <li>Secret pattern detection with redaction in every output</li>
+          <li>Test output reader for node, jest style and pytest summaries</li>
+          <li>Deterministic SHA-256 receipt seal and markdown export</li>
+          <li>10 automated tests, including the published SHA-256 test vector</li>
+        </ul>
+      </article>
+      <article class="proof-card sample">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="3.2"/></svg> Sample data</h3>
+        <ul>
+          <li>All three diffs and test outputs are fictional</li>
+          <li>The planted secret is a fake string, not a real key</li>
+          <li>Agent names in samples are labels, not real runs</li>
+        </ul>
+      </article>
+      <article class="proof-card notyet">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Not yet</h3>
+        <ul>
+          <li>Kilo run integration, so receipts attach themselves to agent sessions</li>
+          <li>GitHub app or CI webhook that posts the receipt on the pull request</li>
+          <li>Coverage mapping from changed lines to the tests that ran</li>
+          <li>This is prototype prep. The official build window is 25 January to 11 February 2027, so the submission build must be made or remade inside that window under the event rules.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>DiffReceipt</strong> prototype prep for the DeveloperWeek 2027 Kilo challenge, online 25 January to 11 February 2027. Built locally, not deployed, not submitted.</p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+<script src="audit-fix.js" defer></script></body>
+</html>
