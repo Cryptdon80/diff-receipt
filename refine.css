@@ -1,12 +1,133 @@
-/* Alchemy mechanism: pale developer gradient, tool-stack chips, blue action. */
-body{background:linear-gradient(180deg,#eef4ff,#f7faff 42%,#fff)!important;color:#0b1530!important}
-header,.topbar{background:rgba(255,255,255,.88)!important;backdrop-filter:blur(14px);border-bottom:1px solid #dbe6ff!important}
-h1{letter-spacing:-.04em} h1 mark{background:linear-gradient(90deg,#2563eb,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent!important}
-.card,.panel,section .box,pre,code{background:#fff!important;color:#0b1530!important;border:1px solid #dbe6ff!important;box-shadow:0 16px 40px rgba(37,99,235,.10)!important;border-radius:18px!important}
-.btn.primary,.btn.solid,.action{background:#2563eb!important;color:#fff!important;border-radius:999px!important}
-a{color:#1d4ed8} .lede,p{color:#3c4a6b!important}
+/* DiffReceipt light theme, contrast fixed 2026-12-23.
+   Root cause of dim text: the earlier light layer flipped the page and
+   panels to white but left dark-theme text colours in place, so headings
+   on dark cards, pastel code on white, and pale chips were unreadable.
+   This layer sets every text colour for its actual background. */
 
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-html{overflow-x:hidden} body{overflow-x:hidden}
-header .logo,header a.logo,.brand{color:#0b1530!important}
-.btn.ghost{background:#fff!important;color:#1d4ed8!important;border:1px solid #b9cdf5!important}
+body{background:linear-gradient(180deg,#eef4ff,#f7faff 42%,#ffffff)!important;color:#0b1530!important}
+body::before{opacity:.35}
+h1,h2,h3{color:#0b1530}
+h1 mark{background:linear-gradient(90deg,#1d4ed8,#0369a1);-webkit-background-clip:text;background-clip:text;color:#1d4ed8}
+@supports ((-webkit-background-clip:text)){
+  h1 mark{color:transparent}
+}
+h4{color:#44597a}
+.muted{color:#3d4f6e}
+.lede{color:#2c3d5c}
+.eyebrow{color:#1d4ed8}
+.eyebrow .dot{background:#2563eb;box-shadow:0 0 0 5px rgba(37,99,235,.18)}
+a{color:#1d4ed8}
+
+/* Header: white bar, dark wordmark, lime logo tile kept */
+.topbar{background:rgba(255,255,255,.92)!important;border-bottom:1px solid #dbe6ff!important;backdrop-filter:blur(14px)}
+.brand{color:#0b1530!important}
+.brand em{color:#3f7a0a}
+.head-pill{color:#33691e;background:#eef7dc;border:1px solid #9ccc65}
+.burger{background:#101a26!important;border:1px solid #101a26!important;margin-left:auto}
+.burger span{background:#ffffff!important}
+
+/* Menu: dark panel, bright links, at least half the page on mobile */
+.menu{background:#101a26!important;border:1px solid #22303d!important;color:#f2f7fb}
+.menu a{color:#f2f7fb!important}
+.menu a svg{color:#a6e34d}
+.menu a:hover{background:rgba(166,227,77,.14)}
+.menu a + a{border-top:1px solid #22303d}
+
+/* Buttons */
+.btn.primary{background:#2563eb!important;color:#ffffff!important;box-shadow:0 16px 32px -12px rgba(37,99,235,.55)}
+.btn.primary:hover{background:#1d4ed8!important}
+.btn.ghost{background:#ffffff!important;color:#1d4ed8!important;border-color:#9db9ec!important}
+.btn.ghost:hover{border-color:#2563eb!important;color:#1e40af!important}
+
+/* Hero stat cards stay dark, text brightened */
+.stat{border:1px solid #22303d}
+.stat span{color:#c3d5e2}
+.tilt-a strong{color:#b9ec8a}
+.tilt-b strong{color:#7ce3ff}
+.tilt-c strong{color:#ffd9a0}
+
+/* Terminal stays dark */
+.terminal-title{color:#c3d5e2}
+.terminal-body{color:#e6f2e4}
+.terminal-body .ok{color:#b9ec8a}
+.terminal-body .warn{color:#ffd9a0}
+.terminal-body .bad{color:#ffb1b1}
+.terminal-body .dim{color:#b9cbd8}
+.chip-a{background:#a6e34d;color:#10240a}
+.chip-b{background:#4dd8ff;color:#06222e}
+
+/* Builder */
+.sample-btn{background:#ffffff!important;color:#0b1530!important;border-color:#9db9ec!important}
+.sample-btn:hover{border-color:#2563eb!important}
+.sample-btn.active{background:#2563eb!important;color:#ffffff!important;border-color:#2563eb!important}
+.panel{background:#ffffff!important;color:#0b1530!important;border:1px solid #d7e3f8!important;box-shadow:0 16px 40px rgba(37,99,235,.10)!important}
+label{color:#0b1530}
+input,textarea{background:#f8fbff!important;color:#0b1530!important;border:1.5px solid #b9cdf5!important}
+input::placeholder,textarea::placeholder{color:#5a6d8c;opacity:1}
+input:focus,textarea:focus{border-color:#2563eb!important;box-shadow:0 0 0 4px rgba(37,99,235,.18)!important}
+.form-msg{color:#15803d}
+
+/* Receipt panel on white */
+.score-box{background:#101a26!important;border:1px solid #22303d!important}
+.score-box strong{color:#ffffff}
+.score-box span{color:#c3d5e2}
+.score-bar{background:#e2e8f0!important;border:1px solid #cbd5e1!important}
+.verdict.ok{background:#ecfccb!important;border:1px solid #65a30d!important;color:#365314!important}
+.verdict.warn{background:#fef3c7!important;border:1px solid #d97706!important;color:#78350f!important}
+.verdict.bad{background:#fee2e2!important;border:1px solid #dc2626!important;color:#7f1d1d!important}
+.file-row{border-bottom:1px dotted #c3d2ea}
+.file-row .path{color:#0b1530}
+.file-row .counts{color:#3d4f6e}
+.file-row .counts b.add{color:#15803d}
+.file-row .counts b.del{color:#dc2626}
+.kind{background:#e0f2fe!important;color:#075985!important}
+.kind.security,.kind.migration{background:#fee2e2!important;color:#991b1b!important}
+.kind.test{background:#dcfce7!important;color:#166534!important}
+.kind.config,.kind.dependencies{background:#fef3c7!important;color:#92400e!important}
+.churn{background:#e2e8f0!important}
+.churn .a{background:#65a30d}
+.churn .d{background:#dc2626}
+.evidence{color:#0b1530}
+.findings li{color:#0b1530;border-bottom:1px dotted #c3d2ea}
+.findings small{color:#3d4f6e}
+.lvl.critical{background:#dc2626!important;color:#ffffff!important}
+.lvl.high{background:#fef3c7!important;color:#92400e!important}
+.lvl.medium{background:#e0f2fe!important;color:#075985!important}
+.lvl.low{background:#e2e8f0!important;color:#334155!important}
+.lvl.good{background:#dcfce7!important;color:#166534!important}
+.seal{color:#334155!important;border:1px dashed #7d93b5!important;background:#f8fbff}
+
+/* Diff viewer: dark code panel, bright lines, no pastel on white */
+.diff-view{background:#0d1622!important;border:1px solid #22303d!important;color:#e6f2e4}
+.diff-view .add{color:#c8f79b!important;background:rgba(166,227,77,.12)!important}
+.diff-view .del{color:#ffc2c2!important;background:rgba(255,107,107,.12)!important}
+.diff-view .meta{color:#7ce3ff!important}
+.diff-view .ctx{color:#d3e2ec!important}
+
+/* Rule cards stay dark navy like the screenshots, words now bright */
+.rule{background:#101a26!important;border:1px solid #22303d!important}
+.rule h3{color:#ffffff!important}
+.rule p{color:#c7d6e4!important}
+.rule:hover{border-color:#3d5875!important}
+.points.crit{background:rgba(255,107,107,.22)!important;color:#ffc2c2!important}
+.points.high{background:rgba(255,184,77,.22)!important;color:#ffe1b3!important}
+.points.med{background:rgba(77,216,255,.20)!important;color:#a5ecff!important}
+.points.good{background:rgba(166,227,77,.22)!important;color:#d6f5ae!important}
+
+/* Proof cards on white */
+.proof-card{background:#ffffff!important;border:1px solid #d7e3f8!important;color:#0b1530}
+.proof-card ul{color:#24344d!important}
+.proof-card.real{border-top:6px solid #65a30d}
+.proof-card.real h3{color:#15803d!important}
+.proof-card.sample{border-top:6px solid #d97706}
+.proof-card.sample h3{color:#b45309!important}
+.proof-card.notyet{border-top:6px solid #0284c7}
+.proof-card.notyet h3{color:#0369a1!important}
+
+footer{color:#3d4f6e!important;border-top:1px solid #dbe6ff}
+footer strong{color:#0b1530}
+.toast{background:#a6e34d;color:#10240a}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
