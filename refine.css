@@ -1,0 +1,12 @@
+/* Alchemy mechanism: pale developer gradient, tool-stack chips, blue action. */
+body{background:linear-gradient(180deg,#eef4ff,#f7faff 42%,#fff)!important;color:#0b1530!important}
+header,.topbar{background:rgba(255,255,255,.88)!important;backdrop-filter:blur(14px);border-bottom:1px solid #dbe6ff!important}
+h1{letter-spacing:-.04em} h1 mark{background:linear-gradient(90deg,#2563eb,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.card,.panel,section .box,pre,code{background:#fff!important;color:#0b1530!important;border:1px solid #dbe6ff!important;box-shadow:0 16px 40px rgba(37,99,235,.10)!important;border-radius:18px!important}
+.btn.primary,.btn.solid,.action{background:#2563eb!important;color:#fff!important;border-radius:999px!important}
+a{color:#1d4ed8} .lede,p{color:#3c4a6b!important}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{overflow-x:hidden} body{overflow-x:hidden}
+header .logo,header a.logo,.brand{color:#0b1530!important}
+.btn.ghost{background:#fff!important;color:#1d4ed8!important;border:1px solid #b9cdf5!important}
