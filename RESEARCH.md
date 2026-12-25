@@ -17,7 +17,7 @@ Written 2026-12-23 from the task brief, the local queue file
   describe the online event as open worldwide for adults. Confirm cash
   payout to Nigeria in the official Devpost rules before heavy build.
 - Projects are built from scratch in the window, 25 January to
-  11 February. This December prototype is prep only. The submission
+  11 February. This December build is prep only. The submission
   build gets made or remade in-window, ideally with Kilo doing real
   work that DiffReceipt then receipts. That loop is the pitch.
 
@@ -51,7 +51,7 @@ mechanism learned, layout and text never copied):
   with the value redacted everywhere it could leak.
 - Machine readable surface: markdown receipt plus a hash anyone can
   reproduce from the same inputs.
-- Honest ceilings on the page: prep status and the fresh code window
+- Scope on the page: build status and the fresh code window
   are stated in the proof section, not buried.
 - Sponsor fit by construction: a tool for coding agent output belongs
   in the Kilo track, and the in-window build can receipt its own

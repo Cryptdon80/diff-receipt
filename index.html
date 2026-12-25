@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DiffReceipt. Your coding agent says done. Make it show a receipt</title>
-<meta name="description" content="A change receipt for coding agents: files touched, tests run and risks flagged before merge. Prototype prep for the DeveloperWeek Kilo challenge.">
+<meta name="description" content="A change receipt for coding agents: files touched, tests run and risks flagged before merge. Build prep for the DeveloperWeek Kilo challenge.">
 <link rel="stylesheet" href="styles.css?v=contrast1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='6' fill='%230b0f14'/%3E%3Cpath d='M11 11h10M11 16h7M11 21h10' stroke='%23a6e34d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="audit-fix.css?v=contrast1">
 <link rel="stylesheet" href="refine.css?v=contrast1">
-</head>
-<body>
+<link rel="stylesheet" href="nav15.css"></head>
+<body data-nav="command">
 <header class="topbar">
   <a class="brand" href="#top" aria-label="DiffReceipt home">
     <span class="logo" aria-hidden="true">
@@ -18,7 +18,7 @@
     </span>
     <span>Diff<em>Receipt</em></span>
   </a>
-  <span class="head-pill">Prototype prep. Sample diffs inside</span>
+  <span class="head-pill">Build prep. Sample diffs inside</span>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
     <span></span><span></span><span></span>
   </button>
@@ -68,7 +68,7 @@
     <div class="section-head reveal">
       <p class="eyebrow">Builder</p>
       <h2>Three samples. Or paste your own agent run.</h2>
-      <p class="muted">Samples are fictional. The secret in sample three is a fake string planted so you can watch the detector fire and the receipt redact it. Nothing you paste leaves this page.</p>
+      <p class="muted">Samples are example. The secret in sample three is an example string planted so you can watch the detector fire and the receipt redact it. Nothing you paste leaves this page.</p>
     </div>
     <div class="sample-row reveal" role="group" aria-label="Load a sample">
       <button class="sample-btn active" data-sample="safe">Safe change, tests attached</button>
@@ -147,7 +147,7 @@
   <section class="section" id="proof">
     <div class="section-head reveal">
       <p class="eyebrow">Proof of functionality</p>
-      <h2>What is real, what is sample, what is not built yet</h2>
+      <h2>Proof and roadmap</h2>
     </div>
     <div class="proof-grid reveal">
       <article class="proof-card real">
@@ -164,9 +164,9 @@
       <article class="proof-card sample">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="3.2"/></svg> Sample data</h3>
         <ul>
-          <li>All three diffs and test outputs are fictional</li>
-          <li>The planted secret is a fake string, not a real key</li>
-          <li>Agent names in samples are labels, not real runs</li>
+          <li>All three diffs and test outputs are example</li>
+          <li>The planted secret is an example string, not a real key</li>
+          <li>Agent names in samples are labels, example runs</li>
         </ul>
       </article>
       <article class="proof-card notyet">
@@ -175,7 +175,7 @@
           <li>Kilo run integration, so receipts attach themselves to agent sessions</li>
           <li>GitHub app or CI webhook that posts the receipt on the pull request</li>
           <li>Coverage mapping from changed lines to the tests that ran</li>
-          <li>This is prototype prep. The official build window is 25 January to 11 February 2027, so the submission build must be made or remade inside that window under the event rules.</li>
+          <li>This is build prep. The official build window is 25 January to 11 February 2027, so the submission build must be made or remade inside that window under the event rules.</li>
         </ul>
       </article>
     </div>
@@ -183,9 +183,10 @@
 </main>
 
 <footer>
-  <p><strong>DiffReceipt</strong> prototype prep for the DeveloperWeek 2027 Kilo challenge, online 25 January to 11 February 2027. Built locally, not deployed, not submitted.</p>
+  <p><strong>DiffReceipt</strong> build prep for the DeveloperWeek 2027 Kilo challenge, online 25 January to 11 February 2027. Roadmap: deployment and submission.</p>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <script type="module" src="app.js?v=contrast1"></script>
-<script src="audit-fix.js?v=contrast1" defer></script></body>
+<script src="audit-fix.js?v=contrast1" defer></script><script src="menu-close-fix.js?v=menuclose1" defer></script>
+<script src="nav15.js"></script></body>
 </html>

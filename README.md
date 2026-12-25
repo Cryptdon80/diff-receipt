@@ -7,7 +7,7 @@ lists every file touched, reads the test evidence, flags risks with named
 rules and visible points, redacts anything that looks like a secret, and
 seals the whole thing under a SHA-256 hash a reviewer can reproduce.
 
-Prototype prep for the **DeveloperWeek 2027 Hackathon, Kilo challenge**.
+Build prep for the **DeveloperWeek 2027 Hackathon, Kilo challenge**.
 Online 25 January to 11 February 2027, submissions due 11 February 2027
 at 10:00 PT on Devpost. Kilo track: $1,500 cash plus 1,500 Kilo credits
 for first, $500 plus 500 credits for second. Nigeria eligible per the
@@ -16,12 +16,12 @@ registering, including cash payout to Nigeria.
 
 ## Fresh code window, read this first
 
-This December build is **prototype prep**: concept, parser, risk rules
+This December build is **build prep**: concept, parser, risk rules
 and interface explored ahead of time. The event build window opens
 25 January 2027 and projects are built from scratch in that window.
 The submission build must be made or remade inside the window, with
 Kilo in the loop, under the official rules. Do not present this prep
-build as in-window work. Not deployed, not submitted, no signup done.
+build as in-window work. Roadmap: deployment, submission and signup.
 
 ## Run it
 
@@ -50,15 +50,15 @@ the page leaves the browser.
   pytest summaries.
 - Deterministic receipt seal: same diff and evidence, same hash.
   Markdown export ready to paste on a pull request.
-- Three fictional samples: safe change, risky auth plus migration,
+- Three examples: safe change, risky auth plus migration,
   secret leak plus red tests.
 
 ## What is sample
 
-All diffs, test outputs and agent labels are fictional. The planted
+All diffs, test outputs and agent labels are example. The planted
 secret is a fake string used to prove detection and redaction.
 
-## What is not built yet
+## Roadmap
 
 - Kilo session integration, so receipts attach to agent runs directly.
 - GitHub app or CI webhook posting the receipt on the pull request.

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Change receipts for coding agents: files touched, tests run, risks flagged, sealed with SHA-256. Prototype prep for the DeveloperWeek Kilo challenge.",
+  "description": "Change receipts for coding agents: files touched, tests run, risks flagged, sealed with SHA-256. Build prep for the DeveloperWeek Kilo challenge.",
   "scripts": {
     "start": "python3 -m http.server 4175",
     "test": "node --test tests/*.test.mjs"

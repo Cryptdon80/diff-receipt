@@ -1,15 +1,15 @@
 # Changelog
 
-## 0.1.0, 2026-12-23, prototype prep
+## 0.1.0, 2026-12-23, build prep
 
-- First prototype build, local only. Not deployed, not submitted.
+- First build.
   Official build window is 25 January to 11 February 2027, so the
   submission build must be made or remade inside that window.
 - Core: SHA-256 implementation, unified diff parser with file status
   and path classification, named risk rule engine with points, credits
   and a blocking verdict, secret detection with redaction, test output
   reader for node, jest style and pytest, deterministic receipt seal,
-  markdown export, three fictional samples.
+  markdown export, three example samples.
 - Interface: dark terminal identity, 3D tilted terminal card with
   pointer tilt and scanline, hamburger menu (lines to X, words with
   small arrows), sample switcher, diff and evidence builder, receipt

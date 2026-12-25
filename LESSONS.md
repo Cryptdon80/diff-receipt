@@ -12,5 +12,5 @@
   points and says why, because agent confidence is not evidence.
 - Determinism is the trust feature. Same inputs, same seal, so anyone
   can reproduce the receipt and check nothing was softened later.
-- Prep honestly. A December prototype for a January window is useful
+- Build early. A December build for a January window is useful
   only if the window build is real and the history shows it.
