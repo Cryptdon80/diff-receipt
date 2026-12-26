@@ -14,7 +14,7 @@
   pointer tilt and scanline, hamburger menu (lines to X, words with
   small arrows), sample switcher, diff and evidence builder, receipt
   panel with score bar and findings, redacted diff viewer, rules grid,
-  proof section (implemented, sample, not yet, window note included).
+  proof section (implemented, reference, roadmap, window note included).
 - Tests: 10 of 10 passing, including the published SHA-256 vector,
   parser status handling, safe, risky and secret sample verdicts,
   redaction in markdown, seal determinism and sensitivity.

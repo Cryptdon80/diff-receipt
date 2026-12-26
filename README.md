@@ -56,7 +56,7 @@ the page leaves the browser.
 ## What is sample
 
 All diffs, test outputs and agent labels are example. The planted
-secret is a fake string used to prove detection and redaction.
+secret is an example string used to prove detection and redaction.
 
 ## Roadmap
 
